@@ -1,0 +1,142 @@
+n=  8 seed=0 log2T_q(gh)=5.7 exact=6.3 Q=997 cyc=52882 (0.3s)
+n=  8 seed=1 log2T_q(gh)=5.6 exact=5.0 Q=1004 cyc=51729 (0.2s)
+n=  8 seed=2 log2T_q(gh)=5.1 exact=5.0 Q=716 cyc=26341 (0.1s)
+n= 12 seed=0 log2T_q(gh)=6.3 exact=6.2 Q=1715 cyc=76858 (0.7s)
+n= 12 seed=1 log2T_q(gh)=6.3 exact=6.1 Q=1672 cyc=78300 (0.5s)
+n= 12 seed=2 log2T_q(gh)=6.0 exact=5.6 Q=1670 cyc=81158 (0.6s)
+n= 16 seed=0 log2T_q(gh)=7.4 exact=7.9 Q=2643 cyc=114844 (1.6s)
+n= 16 seed=1 log2T_q(gh)=7.1 exact=7.8 Q=2554 cyc=108116 (1.4s)
+n= 16 seed=2 log2T_q(gh)=7.7 exact=8.1 Q=2589 cyc=124333 (1.4s)
+n= 20 seed=0 log2T_q(gh)=10.5 exact=11.3 Q=3392 cyc=123219 (2.4s)
+n= 20 seed=1 log2T_q(gh)=9.9 exact=10.6 Q=3355 cyc=121847 (2.4s)
+n= 20 seed=2 log2T_q(gh)=9.6 exact=10.6 Q=3327 cyc=122124 (2.3s)
+n= 24 seed=0 log2T_q(gh)=12.5 exact=13.3 Q=4962 cyc=135698 (5.2s)
+n= 24 seed=1 log2T_q(gh)=12.1 exact=12.9 Q=5080 cyc=130633 (5.3s)
+n= 24 seed=2 log2T_q(gh)=12.1 exact=13.0 Q=4598 cyc=180168 (4.6s)
+n= 28 seed=0 log2T_q(gh)=15.3 exact=16.1 Q=5646 cyc=191601 (4.9s)
+n= 28 seed=1 log2T_q(gh)=12.9 exact=13.6 Q=5756 cyc=163615 (5.3s)
+n= 28 seed=2 log2T_q(gh)=14.7 exact=15.5 Q=6086 cyc=195495 (5.8s)
+n= 32 seed=0 log2T_q(gh)=17.5 exact=18.2 Q=7455 cyc=188339 (9.1s)
+n= 32 seed=1 log2T_q(gh)=18.6 exact=19.4 Q=7081 cyc=207675 (8.4s)
+n= 32 seed=2 log2T_q(gh)=18.4 exact=19.1 Q=7398 cyc=185610 (8.7s)
+n= 36 seed=0 log2T_q(gh)=19.4 exact=20.1 Q=8998 cyc=218405 (13.8s)
+n= 36 seed=1 log2T_q(gh)=19.7 exact=20.4 Q=8509 cyc=204938 (12.3s)
+n= 36 seed=2 log2T_q(gh)=19.7 exact=20.3 Q=8853 cyc=186076 (13.0s)
+n= 40 seed=0 log2T_q(gh)=23.1 exact=23.8 Q=9550 cyc=206225 (16.8s)
+n= 40 seed=1 log2T_q(gh)=21.8 exact=22.5 Q=9941 cyc=194537 (17.4s)
+n= 40 seed=2 log2T_q(gh)=22.4 exact=23.1 Q=10651 cyc=220579 (20.7s)
+n= 44 seed=0 log2T_q(gh)=23.7 exact=24.4 Q=11977 cyc=223521 (27.1s)
+n= 44 seed=1 log2T_q(gh)=25.1 exact=25.8 Q=13215 cyc=271240 (33.8s)
+n= 44 seed=2 log2T_q(gh)=26.2 exact=26.9 Q=13162 cyc=239677 (32.5s)
+n= 48 seed=0 log2T_q(gh)=29.0 exact=29.6 Q=14476 cyc=296484 (50.1s)
+n= 48 seed=1 log2T_q(gh)=28.4 exact=29.1 Q=13963 cyc=260239 (43.7s)
+n= 48 seed=2 log2T_q(gh)=27.9 exact=28.5 Q=14247 cyc=291274 (45.1s)
+n= 56 seed=0 log2T_q(gh)=34.1 exact=nan Q=19163 cyc=339653 (85.3s)
+n= 56 seed=1 log2T_q(gh)=34.2 exact=nan Q=19149 cyc=306190 (84.6s)
+n= 56 seed=2 log2T_q(gh)=34.4 exact=nan Q=19612 cyc=323441 (95.4s)
+n= 64 seed=0 log2T_q(gh)=41.6 exact=nan Q=22021 cyc=371395 (137.1s)
+n= 64 seed=1 log2T_q(gh)=41.1 exact=nan Q=23896 cyc=360512 (168.9s)
+n= 64 seed=2 log2T_q(gh)=41.1 exact=nan Q=23573 cyc=361951 (164.7s)
+n= 72 seed=0 log2T_q(gh)=49.3 exact=nan Q=- cyc=- (0.2s)
+n= 72 seed=1 log2T_q(gh)=49.3 exact=nan Q=- cyc=- (0.2s)
+n= 72 seed=2 log2T_q(gh)=49.1 exact=nan Q=- cyc=- (0.2s)
+n= 80 seed=0 log2T_q(gh)=58.5 exact=nan Q=- cyc=- (0.2s)
+n= 80 seed=1 log2T_q(gh)=58.9 exact=nan Q=- cyc=- (0.2s)
+n= 80 seed=2 log2T_q(gh)=58.1 exact=nan Q=- cyc=- (0.2s)
+n= 88 seed=0 log2T_q(gh)=68.1 exact=nan Q=- cyc=- (0.3s)
+n= 88 seed=1 log2T_q(gh)=67.8 exact=nan Q=- cyc=- (0.3s)
+n= 88 seed=2 log2T_q(gh)=68.1 exact=nan Q=- cyc=- (0.3s)
+n= 96 seed=0 log2T_q(gh)=79.2 exact=nan Q=- cyc=- (0.3s)
+n= 96 seed=1 log2T_q(gh)=78.7 exact=nan Q=- cyc=- (0.3s)
+n= 96 seed=2 log2T_q(gh)=78.7 exact=nan Q=- cyc=- (0.4s)
+n=104 seed=0 log2T_q(gh)=90.4 exact=nan Q=- cyc=- (0.5s)
+n=104 seed=1 log2T_q(gh)=90.4 exact=nan Q=- cyc=- (0.5s)
+n=104 seed=2 log2T_q(gh)=90.9 exact=nan Q=- cyc=- (0.5s)
+n=112 seed=0 log2T_q(gh)=104.8 exact=nan Q=- cyc=- (0.6s)
+n=112 seed=1 log2T_q(gh)=104.5 exact=nan Q=- cyc=- (0.6s)
+n=112 seed=2 log2T_q(gh)=104.6 exact=nan Q=- cyc=- (0.6s)
+n=120 seed=0 log2T_q(gh)=118.6 exact=nan Q=- cyc=- (0.7s)
+n=120 seed=1 log2T_q(gh)=117.7 exact=nan Q=- cyc=- (0.7s)
+n=120 seed=2 log2T_q(gh)=118.0 exact=nan Q=- cyc=- (0.7s)
+n=128 seed=0 log2T_q(gh)=133.5 exact=nan Q=- cyc=- (0.8s)
+n=128 seed=1 log2T_q(gh)=132.5 exact=nan Q=- cyc=- (0.9s)
+n=128 seed=2 log2T_q(gh)=134.2 exact=nan Q=- cyc=- (0.9s)
+n=136 seed=0 log2T_q(gh)=150.8 exact=nan Q=- cyc=- (1.0s)
+n=136 seed=1 log2T_q(gh)=150.4 exact=nan Q=- cyc=- (1.0s)
+n=136 seed=2 log2T_q(gh)=151.6 exact=nan Q=- cyc=- (1.1s)
+n=144 seed=0 log2T_q(gh)=168.0 exact=nan Q=- cyc=- (1.3s)
+n=144 seed=1 log2T_q(gh)=168.3 exact=nan Q=- cyc=- (1.2s)
+n=144 seed=2 log2T_q(gh)=168.0 exact=nan Q=- cyc=- (1.2s)
+plot: results/qenum_vs_classical.png
+{
+  "log2_calibration_exact_over_gh": {
+    "alive": 0.7080053371522861,
+    "T_q": 0.6923766358514643
+  },
+  "classical_ns_per_alive_node": 12.087973606441018,
+  "walk_step_fit": {
+    "cycles": "7.51e+03 n^0.93",
+    "qubits": "25.1 n^1.64"
+  },
+  "opt/EARLY/vs_enum_1core": "infeasible at every n",
+  "opt/TARGET/vs_enum_1core": 101.3865780180791,
+  "opt/TARGET/vs_enum_1core/log10_seconds": 17.431142931742556,
+  "opt/TARGET/vs_enum_1core/nbar": 36.88130895497176,
+  "opt/TARGET/vs_enum_1core/d": 33.69328900903955,
+  "opt/TARGET/vs_enum_1core/phys_cats": 4948961.224351196,
+  "opt/TARGET/vs_enum_10000cores": 117.93166770241746,
+  "opt/TARGET/vs_enum_10000cores/log10_seconds": 21.821822550795808,
+  "opt/TARGET/vs_enum_10000cores/nbar": 42.153646157005454,
+  "opt/TARGET/vs_enum_10000cores/d": 39.96583385120873,
+  "opt/TARGET/vs_enum_10000cores/phys_cats": 7530598.015837284,
+  "opt/TARGET_x10/vs_enum_1core": 95.40471327183937,
+  "opt/TARGET_x10/vs_enum_1core/log10_seconds": 14.84032400447933,
+  "opt/TARGET_x10/vs_enum_1core/nbar": 35.1139728974498,
+  "opt/TARGET_x10/vs_enum_1core/d": 19.0,
+  "opt/TARGET_x10/vs_enum_1core/phys_cats": 2486548.4448983986,
+  "opt/TARGET_x10/vs_enum_10000cores": 112.91848452993703,
+  "opt/TARGET_x10/vs_enum_10000cores/log10_seconds": 19.290715587722932,
+  "opt/TARGET_x10/vs_enum_10000cores/nbar": 40.08702641560532,
+  "opt/TARGET_x10/vs_enum_10000cores/d": 23.229621132484258,
+  "opt/TARGET_x10/vs_enum_10000cores/phys_cats": 4033381.9922625413,
+  "cons/EARLY/vs_enum_1core": "infeasible at every n",
+  "cons/TARGET/vs_enum_1core": 114.46253627863781,
+  "cons/TARGET/vs_enum_1core/log10_seconds": 24.07029215574762,
+  "cons/TARGET/vs_enum_1core/nbar": 44.83876088359135,
+  "cons/TARGET/vs_enum_1core/d": 42.23126813931891,
+  "cons/TARGET/vs_enum_1core/phys_cats": 7584206.067381639,
+  "cons/TARGET/vs_enum_10000cores": 129.55558131233153,
+  "cons/TARGET/vs_enum_10000cores/log10_seconds": 28.51133104080191,
+  "cons/TARGET/vs_enum_10000cores/nbar": 50.02223252493261,
+  "cons/TARGET/vs_enum_10000cores/d": 49.77779065616576,
+  "cons/TARGET/vs_enum_10000cores/phys_cats": 10961582.36559224,
+  "cons/TARGET_x10/vs_enum_1core": 109.62673111334733,
+  "cons/TARGET_x10/vs_enum_1core/log10_seconds": 21.56511410658221,
+  "cons/TARGET_x10/vs_enum_1core/nbar": 42.699021750754724,
+  "cons/TARGET_x10/vs_enum_1core/d": 26.406682778336833,
+  "cons/TARGET_x10/vs_enum_1core/phys_cats": 4384281.376867892,
+  "cons/TARGET_x10/vs_enum_10000cores": 125.28951217465143,
+  "cons/TARGET_x10/vs_enum_10000cores/log10_seconds": 25.93439882310654,
+  "cons/TARGET_x10/vs_enum_10000cores/nbar": 48.051329261128004,
+  "cons/TARGET_x10/vs_enum_10000cores/d": 28.32237804366286,
+  "cons/TARGET_x10/vs_enum_10000cores/phys_cats": 5860968.712187763,
+  "oracle-free lower bound/vs_enum_1core": 67.92805289499178,
+  "oracle-free lower bound/vs_enum_1core/log10_seconds": 4.9753496494382565,
+  "log10(Grover_box / qenum_opt) on TARGET by n": {
+    "8": -2.7,
+    "12": -1.7,
+    "16": -0.4,
+    "20": 1.2,
+    "24": 4.1,
+    "28": 7.4,
+    "32": 10.1,
+    "36": 13.9,
+    "40": 15.6,
+    "44": 20.8,
+    "48": 23.8,
+    "56": 34.4,
+    "64": 41.5,
+    "72": 51.4,
+    "80": 64.0
+  }
+}

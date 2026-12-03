@@ -1,0 +1,88 @@
+/home/claude/build/sorbonne-qi-lattice/svp_quantum/svp_grover/bruteforce.c: In function ‘main’:
+/home/claude/build/sorbonne-qi-lattice/svp_quantum/svp_grover/bruteforce.c:25:33: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   25 |     for (int i = 0; i < n; i++) scanf("%lld", &c[i]);
+      |                                 ^~~~~~~~~~~~~~~~~~~~
+/home/claude/build/sorbonne-qi-lattice/svp_quantum/svp_grover/bruteforce.c:26:37: warning: ignoring return value of ‘scanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   26 |     for (int i = 0; i < n * n; i++) scanf("%ld", &B[i]);
+      |                                     ^~~~~~~~~~~~~~~~~~~
+n=  8 seed=0 log2N=11.1 m=14 Q=328 cyc=4813 (0.4s)
+n=  8 seed=1 log2N=11.1 m=14 Q=361 cyc=4824 (0.4s)
+n=  8 seed=2 log2N=3.2 m=4 Q=214 cyc=3382 (0.2s)
+n= 12 seed=0 log2N=19.0 m=24 Q=566 cyc=6469 (0.6s)
+n= 12 seed=1 log2N=17.4 m=22 Q=587 cyc=5866 (0.6s)
+n= 12 seed=2 log2N=17.4 m=22 Q=595 cyc=6072 (0.6s)
+n= 16 seed=0 log2N=28.3 m=36 Q=892 cyc=8430 (0.9s)
+n= 16 seed=1 log2N=26.1 m=33 Q=903 cyc=8036 (1.5s)
+n= 16 seed=2 log2N=26.1 m=33 Q=883 cyc=8403 (1.3s)
+n= 20 seed=0 log2N=39.1 m=50 Q=1137 cyc=10056 (1.5s)
+n= 20 seed=1 log2N=36.6 m=46 Q=1240 cyc=9042 (1.5s)
+n= 20 seed=2 log2N=36.6 m=46 Q=1170 cyc=9585 (1.6s)
+n= 24 seed=0 log2N=54.1 m=67 Q=1465 cyc=13141 (1.8s)
+n= 24 seed=1 log2N=54.5 m=67 Q=1528 cyc=12546 (1.8s)
+n= 24 seed=2 log2N=55.1 m=67 Q=1472 cyc=13105 (1.8s)
+n= 28 seed=0 log2N=77.6 m=92 Q=1981 cyc=14738 (2.8s)
+n= 28 seed=1 log2N=70.2 m=85 Q=1927 cyc=14374 (2.7s)
+n= 28 seed=2 log2N=79.8 m=95 Q=2048 cyc=16011 (3.0s)
+n= 32 seed=0 log2N=96.3 m=113 Q=2494 cyc=16333 (3.7s)
+n= 32 seed=1 log2N=99.4 m=115 Q=2347 cyc=18346 (3.9s)
+n= 32 seed=2 log2N=96.0 m=112 Q=2446 cyc=17054 (3.9s)
+n= 36 seed=0 log2N=120.6 m=140 Q=2958 cyc=19487 (4.8s)
+n= 36 seed=1 log2N=116.4 m=139 Q=2939 cyc=19974 (4.3s)
+n= 36 seed=2 log2N=110.6 m=130 Q=2734 cyc=20466 (4.2s)
+n= 40 seed=0 log2N=127.8 m=147 Q=3169 cyc=19871 (5.4s)
+n= 40 seed=1 log2N=134.8 m=153 Q=3382 cyc=21151 (5.8s)
+n= 40 seed=2 log2N=148.3 m=166 Q=3400 cyc=23160 (5.8s)
+n= 44 seed=0 log2N=158.1 m=178 Q=3631 cyc=22884 (7.2s)
+n= 44 seed=1 log2N=165.7 m=190 Q=3768 cyc=25867 (8.0s)
+n= 44 seed=2 log2N=173.9 m=195 Q=4024 cyc=25115 (8.7s)
+n= 48 seed=0 log2N=194.0 m=220 Q=4384 cyc=26586 (13.7s)
+n= 48 seed=1 log2N=183.5 m=205 Q=4135 cyc=26253 (11.7s)
+n= 48 seed=2 log2N=188.6 m=213 Q=4050 cyc=29020 (11.6s)
+n= 56 seed=0 log2N=260.4 m=290 Q=5544 cyc=32765 (15.4s)
+n= 56 seed=1 log2N=262.8 m=289 Q=5511 cyc=32866 (15.5s)
+n= 56 seed=2 log2N=253.4 m=281 Q=5382 cyc=34220 (16.5s)
+n= 64 seed=0 log2N=312.3 m=340 Q=6848 cyc=35500 (23.0s)
+n= 64 seed=1 log2N=309.4 m=343 Q=6494 cyc=39978 (24.1s)
+n= 64 seed=2 log2N=329.1 m=355 Q=6421 cyc=42788 (22.8s)
+plot: results/svp_time_vs_dim_threshold.png
+plot: results/svp_time_vs_dim_minfind.png
+{
+  "enum_fit_log2_seconds": {
+    "a_nlog2n": 0.45551317007715414,
+    "b_n": -2.4314998919373734,
+    "c": -5.674828491697933
+  },
+  "bf_ns_per_candidate_fit": {
+    "a": 6.340929026707065,
+    "b_per_dim": 0.15065251211106567
+  },
+  "threshold/EARLY/vs_bruteforce_1core": null,
+  "threshold/EARLY/vs_bruteforce_10000cores": null,
+  "threshold/EARLY/vs_enumeration_1core": null,
+  "threshold/TARGET/vs_bruteforce_1core": 25.347532532780015,
+  "threshold/TARGET/log10_seconds_at_crossover": 10.27804574973255,
+  "threshold/TARGET/vs_bruteforce_10000cores": 31.260964881502847,
+  "threshold/TARGET/vs_enumeration_1core": null,
+  "threshold/TARGET/min_log2_ratio_vs_enum": 14.317084814900552,
+  "threshold/TARGET_x10/vs_bruteforce_1core": 23.67475022237723,
+  "threshold/TARGET_x10/log10_seconds_at_crossover": 7.485471376316621,
+  "threshold/TARGET_x10/vs_bruteforce_10000cores": 29.29840766811331,
+  "threshold/TARGET_x10/vs_enumeration_1core": null,
+  "threshold/TARGET_x10/min_log2_ratio_vs_enum": 10.632586640628482,
+  "minfind/TARGET/vs_bruteforce_1core": 26.854727723198593,
+  "minfind/TARGET/log10_seconds_at_crossover": 13.386414867010627,
+  "minfind/TARGET/vs_bruteforce_10000cores": 33.44172717600164,
+  "minfind/TARGET/vs_enumeration_1core": null,
+  "minfind/TARGET/min_log2_ratio_vs_enum": 20.44694839895289,
+  "minfind/TARGET_x10/vs_bruteforce_1core": 25.318204737509475,
+  "minfind/TARGET_x10/log10_seconds_at_crossover": 10.703966802176005,
+  "minfind/TARGET_x10/vs_bruteforce_10000cores": 31.236015038049267,
+  "minfind/TARGET_x10/vs_enumeration_1core": null,
+  "minfind/TARGET_x10/min_log2_ratio_vs_enum": 16.472943607485835,
+  "threshold/oracle-free lower bound/vs_bruteforce_1core": 16.860420083196463,
+  "threshold/oracle-free lower bound/log10_seconds_at_crossover": 0.00752598799155028,
+  "threshold/oracle-free lower bound/min_log2_ratio_vs_enum": 2.8213297011018863,
+  "minfind/oracle-free lower bound/vs_bruteforce_1core": 20.28481106185386,
+  "minfind/oracle-free lower bound/log10_seconds_at_crossover": 3.3759924476512975,
+  "minfind/oracle-free lower bound/min_log2_ratio_vs_enum": 8.661686667959241
+}

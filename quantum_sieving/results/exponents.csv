@@ -1,0 +1,17 @@
+algorithm,k,model,time,memory,qram,qmem,source
+NV / AllPairs,2,classical,0.415,0.2075,,,AGPS20 §6.1
+NV / AllPairs + Grover,2,quantum (QRAM),0.3112,0.2075,0.2075,,AGPS20 §6.1
+"NV + Grover, QRAM cost N^1/3",2,quantum (QRAM cost N^1/3),0.38,0.2075,0.2075,,AGPS20 §7.1
+bgj1 / RandomBucket,2,classical,0.3494,0.2075,,,AGPS20 §6.2
+bgj1 + Grover,2,quantum (QRAM),0.3013,0.2075,,,AGPS20 §6.2
+BDGL / ListDecoding,2,classical,0.2925,0.2075,,,"BDGL16 (via CL21, EKdW25)"
+BDGL + Grover (Laarhoven),2,quantum (QRAM),0.2653,0.2075,0.0578,0.0,Laa16 (via CL21 Fig. 5)
+"BDGL + Grover, QRAM cost N^1/3",2,quantum (QRAM cost N^1/3),0.2849,0.2075,,,AGPS20 / CL21
+Quantum random walk,2,quantum (QRAM),0.257,0.2075,0.0767,0.0495,CL21 Thm 1
+"Quantum random walk, QRAM cost N^1/3",2,quantum (QRAM cost N^1/3),0.2826,0.2075,0.0767,0.0495,CL21 Cor. 1
+Quantum walk (BCSS23),2,quantum (QRAM),0.2563,0.2075,,,BCSS23 (via EKdW25 Tab. 1)
+3-tuple sieve,3,classical,0.3383,0.1887,,,CL23 (via EKdW25 Tab. 1)
+3-tuple + AA (CL23),3,quantum (QRAM),0.3098,0.1887,,,CL23 (via EKdW25 Tab. 1)
+"3-tuple, nested AA",3,quantum (QRAM),0.2846,0.1887,,,EKdW25 main result
+4-tuple sieve,4,classical,0.3766,0.1724,,,HKL18 (via EKdW25 Tab. 1)
+4-tuple + AA,4,quantum (QRAM),0.3178,0.1724,,,KMPM19 (via EKdW25 Tab. 1)

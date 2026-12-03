@@ -1,0 +1,11 @@
+{
+ "note": "n=4 q-ary toy (make_instance(4, seed=1, q_bits=4)), 2 Grover iterations, run 2026-12-02. Noisy runs of this 60-qubit circuit exceeded 20 min under MPS and were stopped.",
+ "basis": [[0, -1, 2, -2], [-1, -2, 2, 2], [-3, -2, -2, 1], [-3, 3, 1, -2]],
+ "box": [1, 1, 0, 0], "M": 2, "search_qubits": 4, "iterations": 2,
+ "p_success_ideal": 0.9453, "circuit_qubits": 60,
+ "ops": {"cx": 2400, "ccx": 1500, "x": 192, "h": 28},
+ "asap_cycles": 2483,
+ "runs": {"EMU:40Q:LOGICAL_NOISELESS": {"p_success": 0.96, "shots": 200,
+          "top": [["0110", 107], ["0100", 85], ["0000", 2]],
+          "felis_duration_s": 0.0186375, "felis_cycles": 2485}}
+}

@@ -1,0 +1,103 @@
+[sieve]
+  sieve d=52 seed=0 driver=classical success=1 (78s)
+  sieve d=52 seed=0 driver=grover_bbht success=1 (90s)
+  sieve d=52 seed=1 driver=classical success=1 (154s)
+  sieve d=52 seed=1 driver=grover_bbht success=1 (169s)
+  sieve d=52 seed=2 driver=classical success=1 (236s)
+  sieve d=52 seed=2 driver=grover_bbht success=1 (262s)
+  sieve d=52 seed=3 driver=classical success=1 (312s)
+  sieve d=48 seed=0 driver=classical success=1 (329s)
+  sieve d=52 seed=3 driver=grover_bbht success=1 (335s)
+  sieve d=48 seed=0 driver=grover_bbht success=1 (349s)
+  sieve d=48 seed=1 driver=classical success=1 (358s)
+  sieve d=48 seed=1 driver=grover_bbht success=1 (368s)
+  sieve d=48 seed=2 driver=classical success=1 (376s)
+  sieve d=48 seed=2 driver=grover_bbht success=1 (385s)
+  sieve d=48 seed=3 driver=classical success=1 (393s)
+  sieve d=44 seed=0 driver=classical success=1 (400s)
+  sieve d=48 seed=3 driver=grover_bbht success=1 (402s)
+  sieve d=44 seed=0 driver=grover_bbht success=1 (405s)
+  sieve d=44 seed=1 driver=classical success=1 (409s)
+  sieve d=44 seed=1 driver=grover_bbht success=1 (411s)
+  sieve d=44 seed=2 driver=classical success=1 (417s)
+  sieve d=44 seed=2 driver=grover_bbht success=1 (420s)
+  sieve d=44 seed=3 driver=classical success=1 (422s)
+  sieve d=40 seed=0 driver=classical success=1 (425s)
+  sieve d=44 seed=3 driver=grover_bbht success=1 (425s)
+  sieve d=40 seed=0 driver=grover_bbht success=1 (428s)
+  sieve d=40 seed=1 driver=classical success=1 (428s)
+  sieve d=40 seed=1 driver=grover_bbht success=1 (430s)
+  sieve d=40 seed=2 driver=classical success=1 (430s)
+  sieve d=40 seed=3 driver=classical success=1 (432s)
+  sieve d=40 seed=2 driver=grover_bbht success=1 (432s)
+  sieve d=36 seed=0 driver=classical success=1 (433s)
+  sieve d=40 seed=3 driver=grover_bbht success=1 (434s)
+  sieve d=36 seed=0 driver=grover_bbht success=1 (434s)
+  sieve d=36 seed=1 driver=classical success=1 (435s)
+  sieve d=36 seed=1 driver=grover_bbht success=1 (435s)
+  sieve d=36 seed=2 driver=classical success=1 (436s)
+  sieve d=36 seed=2 driver=grover_bbht success=1 (436s)
+  sieve d=36 seed=3 driver=classical success=1 (437s)
+  sieve d=36 seed=3 driver=grover_bbht success=1 (437s)
+  sieve d=32 seed=0 driver=classical success=1 (438s)
+  sieve d=32 seed=0 driver=grover_bbht success=1 (438s)
+  sieve d=32 seed=1 driver=classical success=1 (438s)
+  sieve d=32 seed=1 driver=grover_bbht success=1 (438s)
+  sieve d=32 seed=2 driver=classical success=1 (439s)
+  sieve d=32 seed=2 driver=grover_bbht success=1 (439s)
+  sieve d=32 seed=3 driver=grover_bbht success=1 (439s)
+  sieve d=32 seed=3 driver=classical success=1 (440s)
+  sieve d=28 seed=0 driver=grover_bbht success=1 (440s)
+  sieve d=28 seed=0 driver=classical success=1 (440s)
+  sieve d=28 seed=1 driver=grover_bbht success=1 (440s)
+  sieve d=28 seed=1 driver=classical success=1 (440s)
+  sieve d=28 seed=2 driver=classical success=1 (440s)
+  sieve d=28 seed=2 driver=grover_bbht success=1 (440s)
+  sieve d=28 seed=3 driver=classical success=1 (440s)
+  sieve d=28 seed=3 driver=grover_bbht success=1 (440s)
+  sieve d=24 seed=0 driver=classical success=1 (441s)
+  sieve d=24 seed=0 driver=grover_bbht success=1 (441s)
+  sieve d=24 seed=1 driver=classical success=1 (441s)
+  sieve d=24 seed=1 driver=grover_bbht success=1 (441s)
+  sieve d=24 seed=2 driver=classical success=1 (441s)
+  sieve d=24 seed=2 driver=grover_bbht success=1 (441s)
+  sieve d=24 seed=3 driver=classical success=1 (441s)
+  sieve d=24 seed=3 driver=grover_bbht success=1 (441s)
+  wrote results/sieve_runs.csv (320 rows)
+  wrote results/search_log_d44.csv (29594 rows)
+[sieve] 441s
+[g6k]
+/home/claude/build/sorbonne-qi-lattice/quantum_sieving/qsieve/g6k_baseline.py:28: UserWarning: Attribute 'seed' unknown
+  g = Siever(A, SieverParams(threads=threads, default_sieve=alg, seed=seed))
+  g6k d=24 done
+  g6k d=28 done
+  g6k d=32 done
+  g6k d=36 done
+  g6k d=40 done
+  g6k d=44 done
+  g6k d=48 done
+  g6k d=52 done
+  wrote results/g6k_runs.csv (80 rows)
+[g6k] 117s
+[qualtran]
+  wrote results/qualtran_iteration.csv (267 rows)
+  wrote results/qualtran_validation.csv (9 rows)
+  popcount n=255: AGPS20 Toffoli 3n-5 = 760  | Qualtran core (QRAM model, N=2^20) = 273.0
+[qualtran] 44s
+[crypto]
+  wrote results/nv_crypto.csv (76 rows)
+  wrote results/exponents.csv (16 rows)
+  wrote results/single_search_physical.csv (15 rows)
+[crypto] 2s
+[figures]
+  fig_queries: ok
+  fig_search: ok
+  fig_priced: ok
+  fig_qualtran: ok
+  fig_crypto: ok
+  fig_exponents: ok
+  fig_g6k: ok
+[figures] 1s
+[summary]
+  wrote /home/claude/build/sorbonne-qi-lattice/quantum_sieving/results/summary.md
+[summary] 0s

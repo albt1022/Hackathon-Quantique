@@ -1,0 +1,40 @@
+{
+  "enum_fit_log2_seconds": {
+    "a_nlog2n": 0.45551317007715414,
+    "b_n": -2.4314998919373734,
+    "c": -5.674828491697933
+  },
+  "bf_ns_per_candidate_fit": {
+    "a": 6.340929026707065,
+    "b_per_dim": 0.15065251211106567
+  },
+  "threshold/EARLY/vs_bruteforce_1core": null,
+  "threshold/EARLY/vs_bruteforce_10000cores": null,
+  "threshold/EARLY/vs_enumeration_1core": null,
+  "threshold/TARGET/vs_bruteforce_1core": 25.347532532780015,
+  "threshold/TARGET/log10_seconds_at_crossover": 10.27804574973255,
+  "threshold/TARGET/vs_bruteforce_10000cores": 31.260964881502847,
+  "threshold/TARGET/vs_enumeration_1core": null,
+  "threshold/TARGET/min_log2_ratio_vs_enum": 14.317084814900552,
+  "threshold/TARGET_x10/vs_bruteforce_1core": 23.67475022237723,
+  "threshold/TARGET_x10/log10_seconds_at_crossover": 7.485471376316621,
+  "threshold/TARGET_x10/vs_bruteforce_10000cores": 29.29840766811331,
+  "threshold/TARGET_x10/vs_enumeration_1core": null,
+  "threshold/TARGET_x10/min_log2_ratio_vs_enum": 10.632586640628482,
+  "minfind/TARGET/vs_bruteforce_1core": 26.854727723198593,
+  "minfind/TARGET/log10_seconds_at_crossover": 13.386414867010627,
+  "minfind/TARGET/vs_bruteforce_10000cores": 33.44172717600164,
+  "minfind/TARGET/vs_enumeration_1core": null,
+  "minfind/TARGET/min_log2_ratio_vs_enum": 20.44694839895289,
+  "minfind/TARGET_x10/vs_bruteforce_1core": 25.318204737509475,
+  "minfind/TARGET_x10/log10_seconds_at_crossover": 10.703966802176005,
+  "minfind/TARGET_x10/vs_bruteforce_10000cores": 31.236015038049267,
+  "minfind/TARGET_x10/vs_enumeration_1core": null,
+  "minfind/TARGET_x10/min_log2_ratio_vs_enum": 16.472943607485835,
+  "threshold/oracle-free lower bound/vs_bruteforce_1core": 16.860420083196463,
+  "threshold/oracle-free lower bound/log10_seconds_at_crossover": 0.00752598799155028,
+  "threshold/oracle-free lower bound/min_log2_ratio_vs_enum": 2.8213297011018863,
+  "minfind/oracle-free lower bound/vs_bruteforce_1core": 20.28481106185386,
+  "minfind/oracle-free lower bound/log10_seconds_at_crossover": 3.3759924476512975,
+  "minfind/oracle-free lower bound/min_log2_ratio_vs_enum": 8.661686667959241
+}

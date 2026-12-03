@@ -1,0 +1,17 @@
+# Versions used for the results in this archive
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+qualtran==0.7.0
+cirq-core==1.7.0
+attrs==26.1.0
+sympy==1.14.0
+fpylll==0.6.4
+cysignals
+pytest
+# svp_quantum, quantum_enumeration, quantum_sieving/qualtran_estimations/felis_grover_cost.py
+qiskit-alice-bob-provider==3.5.0
+qiskit-aer
+# optional classical baseline (needs libgmp-dev + cython; see quantum_sieving/README.md):
+# g6k==0.1.2

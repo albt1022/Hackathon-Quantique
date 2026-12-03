@@ -1,0 +1,5 @@
+Felis cat model, log2N=20 QROAM search: d = 13 nbar = 18.6 (our Felis table: d = 13, nbar = 19.8)
+Surface code, log2N=20 unit-QRAM search: d = 17 (our GE19 table: d = 19)
+Quantum enumeration n=96 on cat qubits: 10^16.9 s (our qenum run: 10^16.2 s)
+wide JS errors: none
+phone JS errors: none

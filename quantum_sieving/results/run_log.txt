@@ -1,0 +1,91 @@
+[qualtran]
+  wrote results/qualtran_iteration.csv (267 rows)
+  wrote results/qualtran_validation.csv (9 rows)
+  popcount n=255: AGPS20 Toffoli 3n-5 = 760  | Qualtran core (QRAM model, N=2^20) = 273.0
+[qualtran] 58s
+[crypto]
+  wrote results/nv_crypto.csv (76 rows)
+  wrote results/exponents.csv (16 rows)
+  wrote results/single_search_physical.csv (15 rows)
+[crypto] 4s
+[sieve]
+  sieve d=52 seed=0 driver=classical success=1 (105s)
+  sieve d=52 seed=0 driver=grover_bbht success=1 (120s)
+  sieve d=52 seed=1 driver=classical success=1 (199s)
+  sieve d=52 seed=1 driver=grover_bbht success=1 (212s)
+  sieve d=52 seed=2 driver=classical success=1 (302s)
+  sieve d=52 seed=2 driver=grover_bbht success=1 (325s)
+  sieve d=52 seed=3 driver=classical success=1 (395s)
+  sieve d=52 seed=3 driver=grover_bbht success=1 (418s)
+  sieve d=48 seed=0 driver=classical success=1 (419s)
+  sieve d=48 seed=0 driver=grover_bbht success=1 (443s)
+  sieve d=48 seed=1 driver=classical success=1 (451s)
+  sieve d=48 seed=1 driver=grover_bbht success=1 (469s)
+  sieve d=48 seed=2 driver=classical success=1 (478s)
+  sieve d=48 seed=2 driver=grover_bbht success=1 (492s)
+  sieve d=48 seed=3 driver=classical success=1 (504s)
+  sieve d=44 seed=0 driver=classical success=1 (512s)
+  sieve d=48 seed=3 driver=grover_bbht success=1 (515s)
+  sieve d=44 seed=0 driver=grover_bbht success=1 (519s)
+  sieve d=44 seed=1 driver=classical success=1 (524s)
+  sieve d=44 seed=1 driver=grover_bbht success=1 (528s)
+  sieve d=44 seed=2 driver=classical success=1 (536s)
+  sieve d=44 seed=2 driver=grover_bbht success=1 (540s)
+  sieve d=44 seed=3 driver=classical success=1 (544s)
+  sieve d=40 seed=0 driver=classical success=1 (547s)
+  sieve d=44 seed=3 driver=grover_bbht success=1 (547s)
+  sieve d=40 seed=1 driver=classical success=1 (551s)
+  sieve d=40 seed=0 driver=grover_bbht success=1 (551s)
+  sieve d=40 seed=1 driver=grover_bbht success=1 (554s)
+  sieve d=40 seed=2 driver=classical success=1 (554s)
+  sieve d=40 seed=3 driver=classical success=1 (557s)
+  sieve d=40 seed=2 driver=grover_bbht success=1 (557s)
+  sieve d=36 seed=0 driver=classical success=1 (559s)
+  sieve d=40 seed=3 driver=grover_bbht success=1 (559s)
+  sieve d=36 seed=0 driver=grover_bbht success=1 (560s)
+  sieve d=36 seed=1 driver=classical success=1 (561s)
+  sieve d=36 seed=1 driver=grover_bbht success=1 (561s)
+  sieve d=36 seed=2 driver=classical success=1 (562s)
+  sieve d=36 seed=2 driver=grover_bbht success=1 (563s)
+  sieve d=36 seed=3 driver=classical success=1 (564s)
+  sieve d=36 seed=3 driver=grover_bbht success=1 (564s)
+  sieve d=32 seed=0 driver=classical success=1 (565s)
+  sieve d=32 seed=0 driver=grover_bbht success=1 (565s)
+  sieve d=32 seed=1 driver=grover_bbht success=1 (566s)
+  sieve d=32 seed=1 driver=classical success=1 (566s)
+  sieve d=32 seed=2 driver=grover_bbht success=1 (566s)
+  sieve d=32 seed=2 driver=classical success=1 (567s)
+  sieve d=32 seed=3 driver=grover_bbht success=1 (567s)
+  sieve d=32 seed=3 driver=classical success=1 (567s)
+  sieve d=28 seed=0 driver=grover_bbht success=1 (568s)
+  sieve d=28 seed=0 driver=classical success=1 (568s)
+  sieve d=28 seed=1 driver=grover_bbht success=1 (568s)
+  sieve d=28 seed=1 driver=classical success=1 (568s)
+  sieve d=28 seed=2 driver=classical success=1 (568s)
+  sieve d=28 seed=2 driver=grover_bbht success=1 (568s)
+  sieve d=28 seed=3 driver=classical success=1 (568s)
+  sieve d=28 seed=3 driver=grover_bbht success=1 (569s)
+  sieve d=24 seed=0 driver=classical success=1 (569s)
+  sieve d=24 seed=1 driver=classical success=1 (569s)
+  sieve d=24 seed=0 driver=grover_bbht success=1 (569s)
+  sieve d=24 seed=1 driver=grover_bbht success=1 (569s)
+  sieve d=24 seed=2 driver=classical success=1 (569s)
+  sieve d=24 seed=2 driver=grover_bbht success=1 (569s)
+  sieve d=24 seed=3 driver=grover_bbht success=1 (569s)
+  sieve d=24 seed=3 driver=classical success=1 (569s)
+  wrote results/sieve_runs.csv (320 rows)
+  wrote results/search_log_d44.csv (29594 rows)
+[sieve] 570s
+[g6k]
+/home/claude/qsieve-sim/qsieve/g6k_baseline.py:28: UserWarning: Attribute 'seed' unknown
+  g = Siever(A, SieverParams(threads=threads, default_sieve=alg, seed=seed))
+  g6k d=24 done
+  g6k d=28 done
+  g6k d=32 done
+  g6k d=36 done
+  g6k d=40 done
+  g6k d=44 done
+  g6k d=48 done
+  g6k d=52 done
+  wrote results/g6k_runs.csv (80 rows)
+[g6k] 145s

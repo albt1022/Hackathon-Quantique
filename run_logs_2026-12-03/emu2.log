@@ -1,0 +1,39 @@
+{
+ "basis": [
+  [
+   -2,
+   -3
+  ],
+  [
+   -3,
+   2
+  ]
+ ],
+ "box": [
+  1,
+  1
+ ],
+ "lambda1_sq": 13,
+ "M": 4,
+ "search_qubits": 4,
+ "iterations": 1,
+ "p_success_ideal": 1.0,
+ "oracle_check": {
+  "n_checked": 18,
+  "n_marked": 6,
+  "mismatches": 0,
+  "ancillas_restored": true,
+  "logical_qubits": 46
+ },
+ "circuit_qubits": 42,
+ "ops": {
+  "cx": 818,
+  "ccx": 522,
+  "x": 72,
+  "h": 16,
+  "measure": 4
+ },
+ "asap_cycles": 1013
+}
+EMU:40Q:LOGICAL_NOISELESS {"p_success": 1.0, "shots": 200, "top": [["1001", 58], ["0001", 54], ["0100", 48], ["0110", 40]], "felis_duration_s": 0.0076125, "sim_seconds": 186.46061491966248}
+EMU:40Q:LOGICAL_TARGET {"p_success": 1.0, "shots": 200, "top": [["1001", 58], ["0001", 54], ["0100", 48], ["0110", 40]], "felis_duration_s": 0.0076125, "sim_seconds": 191.68939876556396, "felis_cycles": 1015.0, "expected_logical_faults": 2.832213693325076e-10, "p_success_predicted": 0.999999999787584}

@@ -1,0 +1,12 @@
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+qualtran==0.7.0
+cirq-core==1.7.0
+attrs==26.1.0
+sympy==1.14.0
+fpylll==0.6.4
+pytest
+# optional classical baseline (needs libgmp-dev + cython; see README):
+# g6k==0.1.2

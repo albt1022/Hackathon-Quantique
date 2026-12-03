@@ -1,0 +1,22 @@
+Reduced instance: N=8, b=3, solutions=[1, 5, 7], iterations=1
+Qualtran QROAM lookup cost: and_bloq: 6, clifford: 25, measurement: 6
+Logical qubits: 13 | ideal success probability: 0.8438
+
+backend                       CCX   CX  depth  time/shot P(success)
+EMU:40Q:LOGICAL_NOISELESS      29   34     76     0.57ms      0.848   (sim 9s)
+EMU:40Q:LOGICAL_TARGET         29   34     76     0.57ms      0.854   (sim 11s)
+EMU:15Q:LOGICAL_EARLY          29   34     76    49.40ms      0.609   (sim 11s)
+
+EMU:40Q:LOGICAL_TARGET: d=15, nbar=19, cycle=7.5 us, p/qubit/cycle=6.69e-15, p(CCX)~2.01e-14
+log2N log.qubits  Tof/iter Tdepth/it    iters Tof total Tdepth tot         time exp.errors  P(ok)
+   20   1.66e+04  3.48e+04  3.29e+04      512  1.78e+07   1.68e+07     2.11 min    0.00187  0.998
+   40   1.67e+07  3.56e+07  3.36e+07 5.24e+05  1.87e+13   1.76e+13      4.18 yr   1.97e+06  0.000
+   64   6.85e+10  1.46e+11  1.37e+11 2.15e+09  3.14e+20   2.94e+20  6.99e+07 yr   1.35e+17  0.000
+
+EMU:15Q:LOGICAL_EARLY: d=13, nbar=7, cycle=650 us, p/qubit/cycle=0.00155, p(CCX)~0.00464
+log2N log.qubits  Tof/iter Tdepth/it    iters Tof total Tdepth tot         time exp.errors  P(ok)
+   20   1.66e+04  3.48e+04  3.29e+04      512  1.78e+07   1.68e+07       3.04 h   4.32e+08  0.000
+   40   1.67e+07  3.56e+07  3.36e+07 5.24e+05  1.87e+13   1.76e+13       363 yr   4.55e+17  0.000
+   64   6.85e+10  1.46e+11  1.37e+11 2.15e+09  3.14e+20   2.94e+20  6.06e+09 yr   3.12e+28  0.000
+
+Time = total Toffoli depth x cycle time: a lower bound (CNOT fan-outs assumed parallel).

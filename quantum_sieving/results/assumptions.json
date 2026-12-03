@@ -1,0 +1,10 @@
+{
+  "phys_err": 0.001,
+  "p_threshold": 0.01,
+  "cycle_time_us": 1.0,
+  "reaction_time_us": 10.0,
+  "error_budget": 0.01,
+  "routing_overhead": 0.5,
+  "classical_popcounts_per_s": 1000000000.0,
+  "classical_word_bits": 32
+}

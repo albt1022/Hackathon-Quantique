@@ -1,0 +1,29 @@
+d= 60 QRACM=qram  QRAQM=unit    | walk: step 1.05e+03 Tof, 4.75e+03 qubits, total 2^24.8 Tof | Grover-in-bucket 2^23.9 Tof (523 qubits) | BDGL 2^20.7 ops
+d= 60 QRACM=qram  QRAQM=circuit | walk: step 1.98e+04 Tof, 4.75e+03 qubits, total 2^29.1 Tof | Grover-in-bucket 2^23.9 Tof (523 qubits) | BDGL 2^20.7 ops
+d= 60 QRACM=qroam QRAQM=unit    | walk: step 1.09e+03 Tof, 4.75e+03 qubits, total 2^24.9 Tof | Grover-in-bucket 2^24.0 Tof (525 qubits) | BDGL 2^20.7 ops
+d= 60 QRACM=qroam QRAQM=circuit | walk: step 1.98e+04 Tof, 4.75e+03 qubits, total 2^29.1 Tof | Grover-in-bucket 2^24.0 Tof (525 qubits) | BDGL 2^20.7 ops
+d= 80 QRACM=qram  QRAQM=unit    | walk: step 1.06e+03 Tof, 8.94e+03 qubits, total 2^29.5 Tof | Grover-in-bucket 2^29.2 Tof (525 qubits) | BDGL 2^26.6 ops
+d= 80 QRACM=qram  QRAQM=circuit | walk: step 5.12e+04 Tof, 8.94e+03 qubits, total 2^35.1 Tof | Grover-in-bucket 2^29.2 Tof (525 qubits) | BDGL 2^26.6 ops
+d= 80 QRACM=qroam QRAQM=unit    | walk: step 1.14e+03 Tof, 8.95e+03 qubits, total 2^29.6 Tof | Grover-in-bucket 2^29.4 Tof (529 qubits) | BDGL 2^26.6 ops
+d= 80 QRACM=qroam QRAQM=circuit | walk: step 5.12e+04 Tof, 8.95e+03 qubits, total 2^35.1 Tof | Grover-in-bucket 2^29.4 Tof (529 qubits) | BDGL 2^26.6 ops
+d=100 QRACM=qram  QRAQM=unit    | walk: step 1.08e+03 Tof, 1.74e+04 qubits, total 2^34.1 Tof | Grover-in-bucket 2^34.5 Tof (526 qubits) | BDGL 2^32.4 ops
+d=100 QRACM=qram  QRAQM=circuit | walk: step 1.27e+05 Tof, 1.74e+04 qubits, total 2^41.0 Tof | Grover-in-bucket 2^34.5 Tof (526 qubits) | BDGL 2^32.4 ops
+d=100 QRACM=qroam QRAQM=unit    | walk: step 1.36e+03 Tof, 1.74e+04 qubits, total 2^34.4 Tof | Grover-in-bucket 2^34.9 Tof (531 qubits) | BDGL 2^32.4 ops
+d=100 QRACM=qroam QRAQM=circuit | walk: step 1.28e+05 Tof, 1.74e+04 qubits, total 2^41.0 Tof | Grover-in-bucket 2^34.9 Tof (531 qubits) | BDGL 2^32.4 ops
+d=150 QRACM=qram  QRAQM=unit    | walk: step 1.14e+03 Tof, 6.9e+04 qubits, total 2^45.2 Tof | Grover-in-bucket 2^47.8 Tof (529 qubits) | BDGL 2^47.0 ops
+d=150 QRACM=qram  QRAQM=circuit | walk: step 7.19e+05 Tof, 6.9e+04 qubits, total 2^54.5 Tof | Grover-in-bucket 2^47.8 Tof (529 qubits) | BDGL 2^47.0 ops
+d=150 QRACM=qroam QRAQM=unit    | walk: step 3.05e+03 Tof, 6.97e+04 qubits, total 2^46.6 Tof | Grover-in-bucket 2^49.5 Tof (791 qubits) | BDGL 2^47.0 ops
+d=150 QRACM=qroam QRAQM=circuit | walk: step 7.21e+05 Tof, 6.97e+04 qubits, total 2^54.5 Tof | Grover-in-bucket 2^49.5 Tof (791 qubits) | BDGL 2^47.0 ops
+d=200 QRACM=qram  QRAQM=unit    | walk: step 1.22e+03 Tof, 5.54e+05 qubits, total 2^57.3 Tof | Grover-in-bucket 2^61.1 Tof (532 qubits) | BDGL 2^61.7 ops
+d=200 QRACM=qram  QRAQM=circuit | walk: step 8.3e+06 Tof, 5.54e+05 qubits, total 2^70.0 Tof | Grover-in-bucket 2^61.1 Tof (532 qubits) | BDGL 2^61.7 ops
+d=200 QRACM=qroam QRAQM=unit    | walk: step 7.47e+03 Tof, 5.57e+05 qubits, total 2^59.9 Tof | Grover-in-bucket 2^64.1 Tof (1.31e+03 qubits) | BDGL 2^61.7 ops
+d=200 QRACM=qroam QRAQM=circuit | walk: step 8.3e+06 Tof, 5.57e+05 qubits, total 2^70.0 Tof | Grover-in-bucket 2^64.1 Tof (1.31e+03 qubits) | BDGL 2^61.7 ops
+d=300 QRACM=qram  QRAQM=unit    | walk: step 1.44e+03 Tof, 1.82e+07 qubits, total 2^80.6 Tof | Grover-in-bucket 2^87.6 Tof (537 qubits) | BDGL 2^90.9 ops
+d=300 QRACM=qram  QRAQM=circuit | walk: step 4.1e+08 Tof, 1.82e+07 qubits, total 2^98.7 Tof | Grover-in-bucket 2^87.6 Tof (537 qubits) | BDGL 2^90.9 ops
+d=300 QRACM=qroam QRAQM=unit    | walk: step 1.05e+05 Tof, 1.83e+07 qubits, total 2^86.8 Tof | Grover-in-bucket 2^93.2 Tof (8.45e+03 qubits) | BDGL 2^90.9 ops
+d=300 QRACM=qroam QRAQM=circuit | walk: step 4.1e+08 Tof, 1.83e+07 qubits, total 2^98.7 Tof | Grover-in-bucket 2^93.2 Tof (8.45e+03 qubits) | BDGL 2^90.9 ops
+d=406 QRACM=qram  QRAQM=unit    | walk: step 1.74e+03 Tof, 6e+08 qubits, total 2^104.9 Tof | Grover-in-bucket 2^115.8 Tof (543 qubits) | BDGL 2^121.9 ops
+d=406 QRACM=qram  QRAQM=circuit | walk: step 1.8e+10 Tof, 6e+08 qubits, total 2^128.3 Tof | Grover-in-bucket 2^115.8 Tof (543 qubits) | BDGL 2^121.9 ops
+d=406 QRACM=qroam QRAQM=unit    | walk: step 1.67e+06 Tof, 6.01e+08 qubits, total 2^114.9 Tof | Grover-in-bucket 2^124.4 Tof (6.56e+04 qubits) | BDGL 2^121.9 ops
+d=406 QRACM=qroam QRAQM=circuit | walk: step 1.8e+10 Tof, 6.01e+08 qubits, total 2^128.3 Tof | Grover-in-bucket 2^124.4 Tof (6.56e+04 qubits) | BDGL 2^121.9 ops
+wrote /home/claude/build/sorbonne-qi-lattice/quantum_walks/results/qwalk_vs_grover.csv
