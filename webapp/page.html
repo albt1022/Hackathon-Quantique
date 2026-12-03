@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Lattice Attack Estimator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a defence-briefing estimator, newspaper graphics-desk rigour
+   IDEA a war-room planning sheet: pick weapon + assumptions, read off cost and the date it becomes usable
+   PICTURE the roadmap timeline: logical qubits per machine vs year, with the attack's requirement as a line
+   COLOUR sky #4fb3e8 band, white ground, ink #10223a, orange #ff7a1a for the quantum attack; night #0b1726
+   TYPE Outfit 600 display + Inter text
+   LAYOUT laptop: band with verdict + figures, then controls | timeline; phone: title, verdict, chart, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#4d5f75,#9fb2c8);--sky:light-dark(#4fb3e8,#163e5c);--skyink:light-dark(#0b1d33,#eaf4fb);--panel:light-dark(#f2f8fc,#10223a);--line:light-dark(#d3e2ee,#24405d);--q:light-dark(#d9600a,#ff8a3d);--c:light-dark(#10223a,#dbe6f2);--f:light-dark(#257de0,#5aa2f0);--grey:light-dark(#b8c6d4,#3c5675);--ok:light-dark(#0a7d1c,#3ccf55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px;text-wrap:balance}
+h3{font-size:18px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--skyink)}
+.verdict{font-size:clamp(17px,1.7vw,20px);margin:12px 0 18px;max-width:72ch}
+.verdict b{font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:2px;background:color-mix(in srgb,var(--skyink) 18%,transparent);border-radius:10px;overflow:hidden}
+.fig1{background:color-mix(in srgb,var(--sky) 82%,var(--bg));padding:12px 14px}
+.fig1 .v{font-family:Outfit,sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;white-space:nowrap}
+.fig1 .k{font-size:13px;line-height:1.3}
+.fig1.hot .v{color:light-dark(#8a2e00,#ffb27a)}
+.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+.ctl label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:var(--mute)}
+select,input[type=number]{width:100%;font:16px Inter,sans-serif;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--q);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--q);min-height:32px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 14px Inter,sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 13px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--q)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.war{background:var(--q);color:#fff;border-color:var(--q);width:100%;min-height:46px;font-size:15px}
+.charts{display:grid;gap:26px}
+.cbox h3{margin-bottom:2px}.cbox p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--mute) 0 5px,transparent 5px 9px)!important}
+.chead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
+.seg{display:flex;gap:4px}.seg button{min-height:36px;padding:6px 12px;font-size:13px}
+.callfig{font-family:Outfit,sans-serif;font-size:15px;color:var(--ink);margin:2px 0 8px}.callfig b{color:var(--q)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13px}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td.y{font-variant-numeric:tabular-nums}
+tr.sel td{background:color-mix(in srgb,var(--q) 12%,transparent)}
+.never{color:var(--mute)}
+.soon{color:var(--q);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.note{font-size:14px;color:var(--mute)}
+ul.src{padding-left:18px;font-size:14px}ul.src li{margin:3px 0}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.formula{font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.charts{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+@media(prefers-reduced-motion:no-preference){.fig1 .v{transition:color .3s}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1 id="title">When could a quantum computer break ML-KEM's lattice core?</h1>
+  <p class="verdict" id="verdict">Computing…</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<main class="band"><div class="wrap main">
+  <aside class="ctl" aria-label="Assumptions">
+    <button class="war" id="war" type="button">Wartime preset: ML-KEM-512 in 30 days, every French machine</button>
+    <div><label for="algo">Quantum algorithm</label><select id="algo"></select></div>
+    <div><label for="beta">Target: SVP block size β = <span id="bv"></span></label>
+      <input type="range" id="beta" min="50" max="900" step="1" value="406">
+      <div class="chips" id="presets"></div></div>
+    <div><label for="mem">Quantum memory (QRAM) model</label><select id="mem"></select></div>
+    <div><label for="qec">Error correction / hardware</label><select id="qec"></select></div>
+    <div class="row2">
+      <div><label for="K">Hidden constant</label><select id="K"></select></div>
+      <div><label for="nbar">Max cat size n̄</label><select id="nbar"><option value="19">19 (target)</option><option value="30">30</option><option value="60" selected>60 (extrap.)</option></select></div>
+    </div>
+    <div id="enumBox" class="row2">
+      <div><label for="tree">Enumeration tree</label><select id="tree"></select></div>
+      <div><label for="walk">Walk overhead</label><select id="walk"><option value="opt">Optimistic</option><option value="cons">Conservative (×79·β)</option></select></div>
+    </div>
+    <div><label for="rm">Hardware roadmap</label><select id="rm"></select></div>
+    <div class="row2">
+      <div><label for="fleet">Quantum machines</label><input type="number" id="fleet" min="1" max="1000000" value="10"></div>
+      <div><label for="dl">Deadline per SVP call</label><select id="dl"><option value="86400">1 day</option><option value="2592000">30 days</option><option value="31557600" selected>1 year</option><option value="315576000">10 years</option></select></div>
+    </div>
+    <div><label for="cl">Classical opponent</label><select id="cl"><option value="1">1 CPU core</option><option value="400">Record server (4 GPUs ≈ 400 cores)</option><option value="1000000" selected>National HPC (10⁶ cores)</option><option value="1000000000">World-scale (10⁹ cores)</option></select></div>
+    <p class="note" style="margin:0">One SVP call in dimension β (core-SVP). A full primal attack makes many such calls, so every number here is a lower bound on the attack.</p>
+  </aside>
+
+  <section class="charts">
+    <div class="cbox">
+      <h3 id="c1t">Logical qubits per machine, roadmap vs requirement</h3>
+      <p id="c1s"></p>
+      <div class="fig" id="f1"><svg id="s1" role="img" aria-label="Roadmap chart"></svg><div class="tip" id="t1"></div></div>
+      <div class="legend" id="lg1"></div>
+    </div>
+    <div class="cbox">
+      <h3 id="c2t">Time for one SVP call as dimension grows</h3>
+      <p>Today's hardware assumption (selected error correction). Log scale, seconds.</p>
+      <div class="fig" id="f2"><svg id="s2" role="img" aria-label="Runtime versus dimension"></svg><div class="tip" id="t2"></div></div>
+      <div class="legend"><span><i style="background:var(--c)"></i>Classical opponent</span><span><i style="background:var(--q)"></i>Quantum, 1 instance</span><span><i style="background:var(--f)"></i>Quantum, your fleet of 2035 machines (realistic; absent where one instance does not fit)</span></div>
+    </div>
+    <div class="cbox">
+      <div class="chead"><h3>Oracle calls: quantum vs classical</h3>
+        <div class="seg" role="group" aria-label="View"><button type="button" id="vAbs" class="on">Number of calls</button><button type="button" id="vRat">Quantum saving</button></div></div>
+      <p id="c3s">One call = one pair test (classical sieve), one Grover iteration or walk step (quantum sieve), one tree node or walk step (enumeration). Hover for values.</p>
+      <p class="callfig" id="c3f"></p>
+      <div class="fig" id="f3"><svg id="s3" role="img" aria-label="Oracle calls versus dimension"></svg><div class="tip" id="t3"></div></div>
+      <div class="legend" id="lg3"></div>
+    </div>
+  </section>
+</div></main>
+
+<section class="band" style="background:var(--panel)"><div class="wrap two">
+  <div>
+    <h2>Which French machine gets there first</h2>
+    <p class="note">Earliest year the attack fits the deadline, per roadmap and scenario, with the fleet above. Years past a roadmap's last point are pure extrapolation.</p>
+    <div class="scroll"><table id="tRm"></table></div>
+    <p class="note">† Past 2060 the year comes only from extending each roadmap's trend: read it as a ranking, not a forecast.</p>
+  </div>
+  <div>
+    <h2>Benchmark: every algorithm, every memory model</h2>
+    <p class="note">At the chosen β, error correction and roadmap. Realistic scenario unless noted.</p>
+    <div class="scroll"><table id="tMx"></table></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Scenarios are assumptions, stated</h2>
+    <div class="scroll"><table id="tSc"></table></div>
+    <p class="note">Classical compute keeps improving too: its doubling time is the last column. The roadmap's own points are used as published, shifted by the slip.</p>
+    <h2 style="margin-top:22px">Calibrated on our own runs</h2>
+    <ul class="src">
+      <li>Grover iteration (popcount, 255 bits): 253 + log₂r Toffolis, depth 86 + log₂r, 520 + log₂r logical qubits (Qualtran, exact at log₂N = 20/40/64).</li>
+      <li>QROAM: 2√(r·b) Toffolis, depth ≈ 1.9√(r·b), √(r·b) qubits; QROM: 2r Toffolis (same Qualtran runs).</li>
+      <li>Hidden constant 2^6.6: measured on Gauss/NV sieves, d = 24–52 (classical 3.5·10⁸ popcount tests, Grover 6.1·10⁶ iterations at d = 52).</li>
+      <li>Quantum enumeration walk step: 7.5·10³·β^0.93 layers, 25·β^1.64 logical qubits; classical node 13.5 ns (our circuits, n ≤ 64, fitted beyond).</li>
+      <li>Cat-qubit model: Felis logical-cat formulas (Gouzien et al. 2023), κ₁/κ₂ = 10⁻⁵, κ₂ = 10⁷ s⁻¹; reproduces our Felis table within one code distance.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>How the numbers are made</h2>
+    <div class="formula">
+      Work: W = 2^(e·β + K) iterations (sieves) or 32·√(T·β)·log₂β walk steps (enumeration).<br>
+      Per step: oracle + memory access(es) under the QRAM model → depth D, logical qubits Q.<br>
+      Error budget: 1 % per coherent block (one Grover search / one walk) → code distance d.<br>
+      Time: W·D·t_layer / P. Sieves parallelise across buckets (÷P); enumeration only ÷√P.<br>
+      Date: first year a roadmap machine holds Q qubits, runs a block of Q·D_block operations, and the fleet meets the deadline.
+    </div>
+    <h2 style="margin-top:22px">Roadmaps used</h2>
+    <ul class="src" id="rmNotes"></ul>
+    <details><summary>Algorithm sources and exponents</summary><ul class="src" id="algNotes"></ul></details>
+    <p class="note">Sources: Chailloux–Loyer ePrint 2021/570; Engelberts et al. ePrint 2025/2189; Albrecht et al. ePrint 2019/1161; Bai et al. ePrint 2023/1623; Ducas–Stevens–van Woerden ePrint 2021/141 (SVP-180 record); Kyber round-3 analysis (Kyber-512 primal β = 406); Alice &amp; Bob roadmap (Nov 2026); PROQCIMA (DGA/AID, May 2026 update); Pasqal 2025 roadmap; Quandela 2024–2030 roadmap; IBM 2025 roadmap. Sorbonne QI team, Quantum Defense Hackathon 2026.</p>
+  </div>
+</div></section>
+
+<script>
+{
+/*MODEL*/
+const $=id=>document.getElementById(id);
+const LOG10_2=Math.log10(2);
+const sup=n=>String(n).replace(/[-0-9]/g,c=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+const fmtN=l2=>{ if(!isFinite(l2)) return '∞'; const e=l2*LOG10_2; if(e<4) return Math.round(10**e).toLocaleString('en'); const k=Math.floor(e); return (10**(e-k)).toFixed(1)+'×10'+sup(k); };
+const fmtT=l2=>{ if(!isFinite(l2)) return '∞'; const s=2**l2; if(l2<-20) return '<1 µs'; if(s<1) return (s*1e3).toPrecision(2)+' ms'; if(s<120) return s.toPrecision(2)+' s'; if(s<7200) return (s/60).toPrecision(2)+' min'; if(s<172800) return (s/3600).toPrecision(2)+' h'; if(s<3.15e7*2) return (s/86400).toPrecision(2)+' days'; const yl=l2-Math.log2(3.15576e7); return yl*LOG10_2<5?Math.round(2**yl).toLocaleString('en')+' yr':fmtN(yl)+' yr'; };
+const AGE=Math.log2(4.35e17);
+const st={algo:'qwalk',beta:406,mem:'free',qec:'cat',K:'record',nbar:60,tree:'abf20',walk:'opt',rm:'proq',fleet:10,dl:31557600,cl:1e6};
+const fill=(id,obj,f)=>{$(id).innerHTML=Object.entries(obj).map(([k,v])=>`<option value="${k}">${f?f(v):v}</option>`).join('');};
+fill('algo',ALGOS,a=>a.name);fill('mem',MEMS);fill('qec',QECS,q=>q.name);fill('K',CONSTS,c=>c.name);fill('tree',TREES,t=>t.name);
+$('rm').innerHTML=ROADMAPS.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');
+const PRE=[['ML-KEM-512',406],['ML-KEM-768',623],['ML-KEM-1024',876],['SVP-180 record',180],['Our max run',52]];
+$('presets').innerHTML=PRE.map(([n,b])=>`<button type="button" data-b="${b}">${n}</button>`).join('');
+$('rmNotes').innerHTML=ROADMAPS.map(r=>`<li><b>${r.name}</b>: ${r.pts.map(([y,v])=>`${v.toLocaleString('en')} in ${y}`).join(', ')}. ${r.note}.</li>`).join('');
+$('algNotes').innerHTML=Object.values(ALGOS).map(a=>`<li><b>${a.name}</b>${a.eq?`: quantum 2^${a.eq}β vs classical 2^${a.ecl}β, list 2^${a.list}β, QRAM 2^${a.r}β${a.S?`, quantum memory 2^${a.S}β`:''}`:''}. ${a.ref}.</li>`).join('');
+$('tSc').innerHTML='<thead><tr><th>Scenario</th><th>Slip</th><th>Qubits ×2 every</th><th>Ops ×10 every</th><th>Clock ×2 every</th><th>Classical ×2 every</th></tr></thead><tbody>'+Object.values(SCEN).map(s=>`<tr><td>${s.name}</td><td class="y">${s.slip} yr</td><td class="y">${s.t2} yr</td><td class="y">${s.tOps} yr</td><td class="y">${isFinite(s.tClk)?s.tClk+' yr':'never'}</td><td class="y">${s.tCl} yr</td></tr>`).join('')+'</tbody>';
+
+function opts(){return {algo:st.algo,beta:st.beta,mem:st.mem,K:CONSTS[st.K].K,tree:st.tree,walk:st.walk};}
+function evalCost(o){
+  const L=logical(o), lVol=Math.log2(L.q)+L.lCoh+Math.log2(L.depth);
+  const ph=physical(st.qec,L.q,lVol,st.nbar);
+  const tl=ph.ok?ph.tLayer:NaN;
+  const lSeq=L.lW+Math.log2(L.depth)+Math.log2(tl);
+  let lPn=Math.max(0,lSeq-Math.log2(st.dl)); if(L.kind==='enum') lPn*=2;
+  const capP=L.kind==='sieve'?L.lW-L.lCoh:Infinity;
+  const lPuse=Math.min(lPn,capP);
+  const lPar=L.kind==='sieve'?lSeq-lPuse:lSeq-lPuse/2;
+  return {L,ph,lSeq,lPn:lPuse,lPar,lPhys:Math.log2(L.q)+lPuse+Math.log2(ph.physPerLog||NaN),cl:classical(o,st.cl)};
+}
+const yearTxt=r=>{ if(!r) return '<span class="never">after 2300</span>'; if(r.year>2060) return `<span class="never">${r.year}†</span>`; return `<span class="${r.year<=2050?'soon':''}">${r.year}</span>`; };
+const phrase=r=>!r?'not feasible before 2300':r.year>2100?'not feasible before 2100':`feasible from ${r.year}${r.year>2060?' (extrapolated)':''}`;
+const short=r=>!r?'after 2300':r.year+(r.year>2060?'†':'');
+
+function render(){
+  const o=opts(), a=ALGOS[o.algo], E=evalCost(o), L=E.L, rm=ROADMAPS.find(r=>r.id===st.rm);
+  $('bv').textContent=st.beta; $('enumBox').style.display=a.kind==='enum'?'':'none';
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',+b.dataset.b===st.beta));
+  const ys={}; for(const k of Object.keys(SCEN)) ys[k]=feasibleYear(o,L,rm,SCEN[k],st.fleet,st.dl,st.cl);
+  const adv=advantageYear(o,L,rm,SCEN.real,st.fleet,st.cl);
+  const preset=PRE.find(p=>p[1]===st.beta), tgt=preset?`${preset[0]} (β = ${st.beta})`:`β = ${st.beta}`;
+  const dlTxt=$('dl').selectedOptions[0].textContent;
+  $('title').textContent=preset&&preset[0].startsWith('ML-KEM')?`When could a quantum computer break ${preset[0]}'s lattice core?`:`When could a quantum computer solve SVP in dimension ${st.beta}?`;
+  $('verdict').innerHTML=`<b>${a.name}</b> on ${tgt}, ${st.fleet} × ${rm.name} machines, deadline ${dlTxt}: <b>${phrase(ys.real)}</b> in the realistic case (optimistic: ${short(ys.opt)}; pessimistic: ${short(ys.pess)}). `+
+    (E.lSeq<E.cl.best?'Even one quantum instance beats the classical opponent here.':`Quantum overtakes the classical opponent ${adv&&adv.year<=2100?'in '+adv.year:'not before 2100'} (realistic).`)+
+    (E.cl.best>Math.log2(st.dl)?` The classical opponent needs ${fmtT(E.cl.best)}.`:'');
+  const F=[
+    ['Logical qubits / instance',fmtN(Math.log2(L.q))],
+    ['Physical qubits / instance'+(E.ph.ok&&E.ph.d?` (d = ${E.ph.d}${E.ph.nbar?', n̄ = '+E.ph.nbar:''})`:''),E.ph.ok?fmtN(Math.log2(L.q*E.ph.physPerLog)):'no code fits'],
+    ['1 instance, today\'s clock',E.ph.ok?fmtT(E.lSeq):'—',1],
+    ['Instances for the deadline',E.ph.ok?fmtN(E.lPn):'—'],
+    ['Classical opponent',fmtT(E.cl.best)],
+    ['Classical list memory',fmtN(E.cl.lMemBest)+' B']
+  ];
+  $('figs').innerHTML=F.map(([k,v,h])=>`<div class="fig1${h?' hot':''}"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+  $('c1s').textContent=`Selected roadmap in blue, others grey; dashed = extrapolated (realistic). Orange line: logical qubits one instance needs (${fmtN(Math.log2(L.q))}).`;
+  drawRoad(L,rm,ys); drawDim(o); drawCalls(o);
+  // roadmap table
+  $('tRm').innerHTML='<thead><tr><th>Roadmap</th><th>Optimistic</th><th>Realistic</th><th>Pessimistic</th></tr></thead><tbody>'+
+    ROADMAPS.map(r=>`<tr class="${r.id===st.rm?'sel':''}"><td>${r.name}</td>${Object.keys(SCEN).map(k=>`<td class="y">${yearTxt(feasibleYear(o,L,r,SCEN[k],st.fleet,st.dl,st.cl))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  // matrix
+  const rows=[];
+  for(const ak of Object.keys(ALGOS)) for(const mk of (ALGOS[ak].kind==='enum'?['free']:['free','cube','qroam'])){
+    const o2={...o,algo:ak,mem:mk}, L2_=logical(o2);
+    const lv=Math.log2(L2_.q)+L2_.lCoh+Math.log2(L2_.depth), ph=physical(st.qec,L2_.q,lv,st.nbar);
+    const lt=L2_.lW+Math.log2(L2_.depth)+Math.log2(ph.ok?ph.tLayer:NaN);
+    rows.push(`<tr class="${ak===st.algo&&mk===st.mem?'sel':''}"><td>${ALGOS[ak].name}${ALGOS[ak].kind==='enum'?'':', '+({free:'free QRAM',cube:'r^(1/3)',qroam:'circuit QRAM'})[mk]}</td><td class="y">${fmtN(Math.log2(L2_.q))}</td><td class="y">${ph.ok?fmtT(lt):'<span class="never">no code fits</span>'}</td><td class="y">${yearTxt(feasibleYear(o2,L2_,rm,SCEN.opt,st.fleet,st.dl,st.cl))}</td><td class="y">${yearTxt(feasibleYear(o2,L2_,rm,SCEN.real,st.fleet,st.dl,st.cl))}</td></tr>`);
+  }
+  $('tMx').innerHTML='<thead><tr><th>Algorithm, memory</th><th>Logical qubits</th><th>1 instance</th><th>Year (opt.)</th><th>Year (real.)</th></tr></thead><tbody>'+rows.join('')+'</tbody>';
+}
+
+// ---------- charts ----------
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function axes(W,H,m,xs,ys,xt,yt,xf,yf){
+  let g='';
+  for(const t of yt){const y=ys(t);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${yf(t)}</text>`;}
+  for(const t of xt){const x=xs(t);g+=`<text x="${x}" y="${H-m.b+18}" text-anchor="middle">${xf(t)}</text>`;}
+  return g;
+}
+let road=null;
+function drawRoad(L,rm,ys){
+  const s=$('s1'),W=s.clientWidth,H=s.clientHeight; if(!W) return;
+  const m={l:W<520?44:56,r:W<520?14:110,t:14,b:28}, y0=2026,y1=2060, x=t=>m.l+(t-y0)/(y1-y0)*(W-m.l-m.r);
+  const lq=Math.log10(L.q), top=Math.max(6,Math.ceil(lq)+1), y=v=>m.t+(1-v/top)*(H-m.t-m.b);
+  let g=axes(W,H,m,x,y,W<520?[2030,2040,2050,2060]:[2026,2030,2035,2040,2045,2050,2055,2060],Array.from({length:top+1},(_,i)=>i).filter(i=>W>=520||i%2===0),t=>t,t=>'10'+sup(t));
+  const sc=SCEN.real, paths=[];
+  for(const r of ROADMAPS){
+    const sel=r.id===rm.id; let dA='',dE='',last=r.pts[r.pts.length-1][0]+sc.slip;
+    for(let t=y0;t<=y1;t+=0.25){const c=capacity(r,sc,t); if(!isFinite(c.lq)) continue; const v=Math.min(c.lq*LOG10_2,top); const p=`${x(t).toFixed(1)},${y(v).toFixed(1)}`; if(t<=last) dA+=(dA?'L':'M')+p; if(t>=last) dE+=(dE?'L':'M')+p;}
+    const col=sel?'var(--f)':'var(--grey)', w=sel?3:1.5;
+    paths.push(`<path d="${dA}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/><path d="${dE}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="5 4"/>`+
+      r.pts.map(([yr,v])=>`<circle cx="${x(yr+sc.slip)}" cy="${y(Math.log10(v))}" r="${sel?4.5:3}" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`).join(''));
+    if(sel){ paths.push(''); }
+  }
+  // selected last so it is on top
+  const si=ROADMAPS.findIndex(r=>r.id===rm.id); const selP=paths.splice(si,1)[0]; g+=paths.join('')+selP;
+  const yq=y(Math.min(lq,top));
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yq}" y2="${yq}" stroke="var(--q)" stroke-width="2.5"/>`;
+  g+=`<text x="${m.l+6}" y="${yq-8}" style="fill:var(--q);font-weight:600">needed: ${fmtN(Math.log2(L.q))} logical qubits</text>`;
+  if(W>=520){ const lab=ROADMAPS.map(r=>{const c=capacity(r,sc,y1);return {n:r.name.replace(' (DGA/AID target)','').replace(' (reference)',''),v:Math.min(c.lq*LOG10_2,top),sel:r.id===rm.id};}).sort((p,q)=>q.v-p.v);
+    let prev=-1e9; for(const l of lab){let yy=Math.max(y(l.v)+4,prev+15); prev=yy; g+=`<text x="${W-m.r+6}" y="${yy}" style="${l.sel?'fill:var(--f);font-weight:600':''}">${l.n}</text>`;} }
+  const yr=ys.real; if(yr&&yr.year<=y1){ g+=`<line x1="${x(yr.year)}" x2="${x(yr.year)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--q)" stroke-dasharray="2 3"/><text x="${x(yr.year)+5}" y="${m.t+14}" style="fill:var(--q)">feasible ${yr.year}</text>`; }
+  g+=`<rect id="hit1" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
+  s.innerHTML=g; road={x0:m.l,x1:W-m.r,y0,y1,rm};
+}
+$('s1').addEventListener('mousemove',e=>{ if(!road) return; const b=$('s1').getBoundingClientRect(), px=e.clientX-b.left; if(px<road.x0||px>road.x1){$('t1').style.display='none';return;}
+  const t=Math.round(road.y0+(px-road.x0)/(road.x1-road.x0)*(road.y1-road.y0)); const c=capacity(road.rm,SCEN.real,t);
+  const tip=$('t1'); tip.textContent=`${road.rm.name}, ${t} (realistic): ${isFinite(c.lq)?fmtN(c.lq):'0'} logical qubits`; tip.style.display='block'; tip.style.left=Math.min(px+12,b.width-260)+'px'; tip.style.top=(e.clientY-b.top-30)+'px'; });
+$('s1').addEventListener('mouseleave',()=>{$('t1').style.display='none';});
+
+let dim=null;
+function drawDim(o){
+  const s=$('s2'),W=s.clientWidth,H=s.clientHeight; if(!W) return;
+  const m={l:W<520?44:56,r:16,t:14,b:28}, b0=50,b1=900, x=b=>m.l+(b-b0)/(b1-b0)*(W-m.l-m.r);
+  const rm=ROADMAPS.find(r=>r.id===st.rm), cap=capacity(rm,SCEN.real,2035);
+  const pts=[]; for(let b=b0;b<=b1;b+=5){const E=evalCost({...o,beta:b}); const lq=Math.log2(E.L.q); let pv=NaN; if(cap.lq>=lq){const lP=Math.log2(st.fleet)+Math.floor(cap.lq-lq); const lPu=E.L.kind==='sieve'?Math.min(lP,E.L.lW-E.L.lCoh):lP/2; pv=(E.lSeq-lPu)*LOG10_2;} pts.push({b,c:E.cl.best*LOG10_2,q:E.lSeq*LOG10_2,p:pv});}
+  const all=pts.flatMap(p=>[p.c,p.q,p.p]).filter(isFinite); const lo=Math.floor(Math.min(-6,...all)/10)*10, hi=Math.ceil(Math.min(Math.max(...all),300)/20)*20;
+  const y=v=>m.t+(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo))*(H-m.t-m.b);
+  const step=(hi-lo)>150?50:20; const yt=[]; for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step) yt.push(v);
+  let g=axes(W,H,m,x,y,W<520?[100,300,500,700,900]:[100,200,300,400,500,600,700,800,900],yt,t=>t,t=>'10'+sup(t));
+  for(const [v,n,dy] of [[Math.log10(86400),'1 day',14],[Math.log10(3.15e7),'1 year',-5],[AGE*LOG10_2,'age of universe',-5]]){ if(v<lo||v>hi) continue; g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--mute)" stroke-dasharray="1 4"/><text x="${W-m.r-4}" y="${y(v)+dy}" text-anchor="end">${n}</text>`; }
+  const line=(k,col,w)=>{let d='';for(const p of pts){ if(!isFinite(p[k])) continue; d+=(d?'L':'M')+x(p.b).toFixed(1)+','+y(p[k]).toFixed(1);} return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;};
+  g+=line('c','var(--c)',2)+line('p','var(--f)',2)+line('q','var(--q)',2.5);
+  g+=`<line x1="${x(st.beta)}" x2="${x(st.beta)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="1"/><text x="${x(st.beta)+5}" y="${H-m.b-8}">β = ${st.beta}</text>`;
+  g+=`<line id="cross2" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" visibility="hidden"/>`;
+  s.innerHTML=g; dim={pts,m,W,x0:m.l,x1:W-m.r,b0,b1};
+}
+$('s2').addEventListener('mousemove',e=>{ if(!dim) return; const bb=$('s2').getBoundingClientRect(), px=e.clientX-bb.left; if(px<dim.x0||px>dim.x1){$('t2').style.display='none';return;}
+  const b=dim.b0+(px-dim.x0)/(dim.x1-dim.x0)*(dim.b1-dim.b0); const p=dim.pts.reduce((a,c)=>Math.abs(c.b-b)<Math.abs(a.b-b)?c:a);
+  const cr=$('cross2'); if(cr){cr.setAttribute('x1',px);cr.setAttribute('x2',px);cr.setAttribute('visibility','visible');}
+  const tip=$('t2'); tip.innerHTML=`β = ${p.b}<br>Classical: ${fmtT(p.c/LOG10_2)}<br>Quantum, 1 instance: ${fmtT(p.q/LOG10_2)}<br>Quantum, 2035 fleet: ${isFinite(p.p)?fmtT(p.p/LOG10_2):'does not fit'}`; tip.style.display='block'; tip.style.left=Math.min(px+12,bb.width-230)+'px'; tip.style.top='20px'; });
+$('s2').addEventListener('mouseleave',()=>{$('t2').style.display='none'; const cr=$('cross2'); if(cr) cr.setAttribute('visibility','hidden');});
+
+
+// ---------- oracle calls ----------
+let calls=null, callView='abs';
+function callSeries(o,b){
+  const a=ALGOS[o.algo], q=logical({...o,beta:b}).lW;
+  if(a.kind==='sieve') return {q, c:a.ecl*b+o.K, best:0.2925*b+o.K};
+  return {q, c:TREES[o.tree].f(b), best:0.2925*b+o.K};
+}
+function drawCalls(o){
+  const s=$('s3'),W=s.clientWidth,H=s.clientHeight; if(!W) return;
+  const a=ALGOS[o.algo], sameIsBest=a.kind==='sieve'&&a.ecl===0.2925;
+  const m={l:W<520?44:56,r:16,t:14,b:28}, b0=20,b1=900, x=b=>m.l+(b-b0)/(b1-b0)*(W-m.l-m.r);
+  const pts=[]; for(let b=b0;b<=b1;b+=4){const c=callSeries(o,b); pts.push({b,q:c.q*LOG10_2,c:c.c*LOG10_2,best:c.best*LOG10_2,r:(c.c-c.q)*LOG10_2,rb:(c.best-c.q)*LOG10_2});}
+  const keys=callView==='abs'?(sameIsBest?['c','q']:['c','best','q']):(sameIsBest?['r']:['r','rb']);
+  const vals=pts.flatMap(p=>keys.map(k=>p[k])).filter(isFinite);
+  let lo=Math.min(0,...vals), hi=Math.max(...vals); hi=Math.min(hi,callView==='abs'?400:300);
+  const step=(hi-lo)>200?50:(hi-lo)>80?20:(hi-lo)>30?10:5; lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
+  const y=v=>m.t+(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo))*(H-m.t-m.b);
+  const yt=[]; for(let v=lo;v<=hi;v+=step) yt.push(v);
+  let g=axes(W,H,m,x,y,W<520?[100,300,500,700,900]:[100,200,300,400,500,600,700,800,900],yt,t=>t,t=>callView==='abs'?'10'+sup(t):(t===0?'×1':'×10'+sup(t)));
+  if(callView==='rat'&&lo<0) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  const line=(k,col,w,dash)=>{let d='';for(const p of pts){ if(!isFinite(p[k])) continue; d+=(d?'L':'M')+x(p.b).toFixed(1)+','+y(p[k]).toFixed(1);} return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`;};
+  if(callView==='abs'){
+    if(!sameIsBest) g+=line('best','var(--mute)',1.5,true);
+    g+=line('c','var(--c)',2)+line('q','var(--q)',2.5);
+    if(o.algo==='grover_nv'){ // our measured fits, d = 24-52 (qsieve-sim, Gauss sieve, popcount)
+      const seg=(l52,sl,col)=>{let d='';for(let b=24;b<=52;b+=2){d+=(d?'L':'M')+x(b).toFixed(1)+','+y((l52+sl*(b-52))*LOG10_2).toFixed(1);} return `<path d="${d}" fill="none" stroke="${col}" stroke-width="7" stroke-opacity=".35" stroke-linecap="round"/>`;};
+      g+=seg(28.375,0.442,'var(--c)')+seg(22.543,0.327,'var(--q)');
+    }
+  } else {
+    if(!sameIsBest) g+=line('rb','var(--mute)',1.5,true);
+    g+=line('r','var(--q)',2.5);
+  }
+  g+=`<line x1="${x(st.beta)}" x2="${x(st.beta)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)"/><text x="${x(st.beta)+5}" y="${H-m.b-8}">β = ${st.beta}</text>`;
+  g+=`<line id="cross3" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" visibility="hidden"/>`;
+  s.innerHTML=g; calls={pts,x0:m.l,x1:W-m.r,b0,b1,sameIsBest};
+  const cName=a.kind==='enum'?'Classical enumeration (same tree)':`Classical ${({grover_nv:'NV',q3tuple:'3-tuple'})[o.algo]||'BDGL'} sieve`;
+  $('lg3').innerHTML=callView==='abs'
+    ? `<span><i style="background:var(--c)"></i>${cName}</span>${sameIsBest?'':'<span><i class="dash"></i>Best classical (BDGL sieve)</span>'}<span><i style="background:var(--q)"></i>${a.name}</span>${o.algo==='grover_nv'?'<span><i style="background:var(--q);opacity:.35;height:7px"></i>Our measured runs, d = 24–52</span>':''}`
+    : `<span><i style="background:var(--q)"></i>Calls saved vs ${cName.charAt(0).toLowerCase()+cName.slice(1)}</span>${sameIsBest?'':'<span><i class="dash"></i>Calls saved vs best classical</span>'}`;
+  const c=callSeries(o,st.beta), E=evalCost(o);
+  const perQ=Math.log2(E.L.depth)+Math.log2(E.ph.ok?E.ph.tLayer:NaN), perC=a.kind==='enum'?Math.log2(13.5e-9):Math.log2(1e-9);
+  const sav=c.best-c.q;
+  $('c3f').innerHTML=`At β = ${st.beta}: <b>${fmtN(c.q)}</b> quantum calls vs ${fmtN(c.best)} for the best classical sieve, `+
+    (sav>=0?`${fmtN(sav)}× fewer.`:`${fmtN(-sav)}× more.`)+
+    (E.ph.ok?` But one quantum call takes ${fmtT(perQ)} against ${a.kind==='enum'?'13.5 ns':'1 ns'} classically, a factor ${fmtN(perQ-perC)}.`:'');
+}
+$('vAbs').addEventListener('click',()=>{callView='abs';$('vAbs').classList.add('on');$('vRat').classList.remove('on');drawCalls(opts());});
+$('vRat').addEventListener('click',()=>{callView='rat';$('vRat').classList.add('on');$('vAbs').classList.remove('on');drawCalls(opts());});
+$('s3').addEventListener('mousemove',e=>{ if(!calls) return; const bb=$('s3').getBoundingClientRect(), px=e.clientX-bb.left; if(px<calls.x0||px>calls.x1){$('t3').style.display='none';return;}
+  const b=calls.b0+(px-calls.x0)/(calls.x1-calls.x0)*(calls.b1-calls.b0); const p=calls.pts.reduce((a,c)=>Math.abs(c.b-b)<Math.abs(a.b-b)?c:a);
+  const cr=$('cross3'); if(cr){cr.setAttribute('x1',px);cr.setAttribute('x2',px);cr.setAttribute('visibility','visible');}
+  const f=v=>fmtN(v/LOG10_2), sv=v=>v>=0?f(v)+'× fewer':f(-v)+'× more';
+  $('t3').innerHTML=`β = ${p.b}<br>Classical (same family): ${f(p.c)}${calls.sameIsBest?'':'<br>Best classical: '+f(p.best)}<br>Quantum: ${f(p.q)}<br>Quantum needs ${sv(p.r)}${calls.sameIsBest?'':' (vs best: '+sv(p.rb)+')'}`;
+  const tip=$('t3'); tip.style.display='block'; tip.style.left=Math.min(px+12,bb.width-250)+'px'; tip.style.top='20px'; });
+$('s3').addEventListener('mouseleave',()=>{$('t3').style.display='none'; const cr=$('cross3'); if(cr) cr.setAttribute('visibility','hidden');});
+// ---------- controls ----------
+const sync=()=>{for(const k of ['algo','mem','qec','K','tree','walk','rm']) $(k).value=st[k]; $('beta').value=st.beta; $('nbar').value=st.nbar; $('fleet').value=st.fleet; $('dl').value=st.dl; $('cl').value=String(st.cl);};
+for(const k of ['algo','mem','qec','K','tree','walk','rm']) $(k).addEventListener('change',e=>{st[k]=e.target.value;render();});
+$('beta').addEventListener('input',e=>{st.beta=+e.target.value;render();});
+$('nbar').addEventListener('change',e=>{st.nbar=+e.target.value;render();});
+$('fleet').addEventListener('change',e=>{st.fleet=Math.max(1,Math.min(1e6,Math.round(+e.target.value)||1));e.target.value=st.fleet;render();});
+$('dl').addEventListener('change',e=>{st.dl=+e.target.value;render();});
+$('cl').addEventListener('change',e=>{st.cl=+e.target.value;render();});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; st.beta=+b.dataset.b; sync(); render();});
+$('war').addEventListener('click',()=>{Object.assign(st,{beta:406,dl:2592000,fleet:200,rm:'proq',cl:1e9,mem:'free',K:'record'}); sync(); render();});
+try{const saved=JSON.parse(localStorage.getItem('qlae')||'null'); if(saved) Object.assign(st,saved);}catch(e){}
+const _r=render; render=function(){_r(); try{localStorage.setItem('qlae',JSON.stringify(st));}catch(e){}};
+sync(); render();
+const ro1=new ResizeObserver(()=>render()); ro1.observe($('f1')); ro1.observe($('f2')); ro1.observe($('f3'));
+}
+</script>
+</body>
+</html>
